@@ -1,0 +1,18 @@
+spring:
+  # DATASOURCE
+  datasource:
+    url: jdbc:postgresql://localhost:5432/businesscase_db
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+
+  # SPRING DATA JPA
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+
+# LOGGING
+logging:
+  level:
+    org.vladimir: debug

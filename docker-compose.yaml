@@ -1,0 +1,37 @@
+services:
+  # DATABASE (DEV)
+  postgres-dev:
+    image: postgres:16-alpine
+    container_name: businesscase-db-dev
+    profiles:
+      - "dev"
+    environment:
+      POSTGRES_DB: businesscase_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata_dev:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  #DATABASE (PROD)
+  postgres-prod:
+    image: postgres:16-alpine
+    container_name: businesscase_db-prod
+    profiles:
+      - "prod"
+    environment:
+      POSTGRES_DB: ${DB_NAME_PROD}
+      POSTGRES_USER: ${DB_USERNAME_PROD}
+      POSTGRES_PASSWORD: ${DB_PASSWORD_PROD}
+    ports:
+      - "${DB_PORT_PROD}:5432"
+    volumes:
+      - pgdata_dev:/var/lib/postgresql/data
+    restart: always
+
+# VOLUMES TO GENERATE
+volumes:
+  pgdata_dev:
+  pgdata_prod:

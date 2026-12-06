@@ -1,0 +1,25 @@
+spring:
+  # GENERAL
+  application:
+    name: business-case-ai-api
+
+  # AI INTEGRATION
+  ai:
+    deepseek:
+      api-key: ${DEEPSEEK_API_KEY}
+      base-url: https://api.deepseek.com
+      chat:
+        model: deepseek-chat
+        temperature: 0.7
+
+  # VIRTUAL THREADS
+  threads:
+    virtual:
+      enabled: true
+
+  # SPRING DATA JPA
+  jpa:
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
