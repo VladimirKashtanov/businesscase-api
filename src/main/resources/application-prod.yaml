@@ -6,6 +6,7 @@ spring:
     password: ${DB_PASSWORD_PROD}
     driver-class-name: org.postgresql.Driver
 
+  # DATA JPA
   jpa:
     show-sql: false
     hibernate:
