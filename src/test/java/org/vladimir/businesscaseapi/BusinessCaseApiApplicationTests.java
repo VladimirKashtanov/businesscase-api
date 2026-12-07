@@ -1,10 +1,10 @@
-package org.vladimir.businesscaseaiapi;
+package org.vladimir.businesscaseapi;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class BusinessCaseAiApiApplicationTests {
+class BusinessCaseApiApplicationTests {
 
     @Test
     void contextLoads() {
