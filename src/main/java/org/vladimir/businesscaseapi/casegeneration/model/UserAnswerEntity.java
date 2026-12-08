@@ -1,4 +1,4 @@
-package org.vladimir.businesscaseapi.casegeneration;
+package org.vladimir.businesscaseapi.casegeneration.model;
 
 import jakarta.persistence.*;
 import lombok.*;

@@ -3,6 +3,13 @@ spring:
   application:
     name: business-case-ai-api
 
+  # WEB
+  mvc:
+    apiversion:
+      use:
+        path-segment: 1
+      default: 1
+
   # AI INTEGRATION
   ai:
     deepseek:
