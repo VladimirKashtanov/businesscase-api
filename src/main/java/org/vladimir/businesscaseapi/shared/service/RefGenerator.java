@@ -1,17 +1,19 @@
-package org.vladimir.businesscaseapi.shared;
+package org.vladimir.businesscaseapi.shared.service;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 import org.vladimir.businesscaseapi.casegeneration.repository.BusinessCaseRepository;
 import org.vladimir.businesscaseapi.shared.repository.ReplyAnalysisRepository;
 
 import java.time.Year;
 
-//@Service
+@Service
 public class RefGenerator {
 
     private final BusinessCaseRepository businessCaseRepository;
     private final ReplyAnalysisRepository replyAnalysisRepository;
 
-    //@Autowired
+    @Autowired
     public RefGenerator(
             BusinessCaseRepository businessCaseRepository,
             ReplyAnalysisRepository replyAnalysisRepository
@@ -24,7 +26,7 @@ public class RefGenerator {
         int currentYear = Year.now().getValue();
         String prefix = "#CASE-" +  currentYear + "-";
 
-        String lastRef = businessCaseRepository.finLastRefByPrefix(prefix)
+        String lastRef = businessCaseRepository.finLastRefByPrefix(prefix + "%")
                 .orElse(null);
         int nextNumber = extractNextNumber(lastRef, prefix);
 
@@ -35,9 +37,9 @@ public class RefGenerator {
         int currentYear = Year.now().getValue();
         String prefix = "#RA-" +  currentYear + "-";
 
-        String lstRef = replyAnalysisRepository.finLastRefByPrefix(prefix)
+        String lastRef = replyAnalysisRepository.finLastRefByPrefix(prefix + "%")
                 .orElse(null);
-        int nextNumber = extractNextNumber(lstRef, prefix);
+        int nextNumber = extractNextNumber(lastRef, prefix);
 
         return prefix + String.format("%03d", nextNumber);
     }

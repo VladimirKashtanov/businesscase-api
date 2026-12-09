@@ -8,6 +8,7 @@ import java.util.UUID;
 
 @Data
 @Entity
+@Builder
 @AllArgsConstructor
 @Table(name = "business_case")
 @NoArgsConstructor(access = AccessLevel.PROTECTED,  force = true)

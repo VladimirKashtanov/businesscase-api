@@ -12,12 +12,17 @@ spring:
 
   # AI INTEGRATION
   ai:
-    deepseek:
-      api-key: ${DEEPSEEK_API_KEY}
-      base-url: https://api.deepseek.com
+    gigachat:
+      auth:
+        bearer:
+          api-key: ${GIGACHAT_API_KEY}
+          client-id: ${GIGACHAT_CLIENT_ID}
+        scope: GIGACHAT_API_PERS
+        unsafe-ssl: true
       chat:
-        model: deepseek-chat
+        model: GigaChat-3-Ultra
         temperature: 0.7
+        top-p: 0.5
 
   # VIRTUAL THREADS
   threads:
