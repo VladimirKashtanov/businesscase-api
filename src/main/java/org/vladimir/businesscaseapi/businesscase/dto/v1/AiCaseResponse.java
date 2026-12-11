@@ -1,4 +1,4 @@
-package org.vladimir.businesscaseapi.casegeneration.dto.ai.v1;
+package org.vladimir.businesscaseapi.businesscase.dto.v1;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;

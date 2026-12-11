@@ -1,10 +1,10 @@
-package org.vladimir.businesscaseapi.casegeneration.repository;
+package org.vladimir.businesscaseapi.businesscase.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
-import org.vladimir.businesscaseapi.casegeneration.model.UserAnswerEntity;
+import org.vladimir.businesscaseapi.businesscase.model.UserAnswerEntity;
 
 import java.util.Optional;
 import java.util.UUID;

@@ -2,7 +2,7 @@ package org.vladimir.businesscaseapi.shared.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.vladimir.businesscaseapi.casegeneration.repository.BusinessCaseRepository;
+import org.vladimir.businesscaseapi.businesscase.repository.BusinessCaseRepository;
 import org.vladimir.businesscaseapi.shared.repository.ReplyAnalysisRepository;
 
 import java.time.Year;

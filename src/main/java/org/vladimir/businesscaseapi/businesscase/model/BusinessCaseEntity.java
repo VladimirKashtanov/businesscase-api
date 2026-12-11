@@ -1,4 +1,4 @@
-package org.vladimir.businesscaseapi.casegeneration.model;
+package org.vladimir.businesscaseapi.businesscase.model;
 
 import jakarta.persistence.*;
 import lombok.*;
@@ -8,10 +8,9 @@ import java.util.UUID;
 
 @Data
 @Entity
-@Builder
 @AllArgsConstructor
 @Table(name = "business_case")
-@NoArgsConstructor(access = AccessLevel.PROTECTED,  force = true)
+@NoArgsConstructor(access = AccessLevel.PROTECTED, force = true)
 public class BusinessCaseEntity {
 
     @Id

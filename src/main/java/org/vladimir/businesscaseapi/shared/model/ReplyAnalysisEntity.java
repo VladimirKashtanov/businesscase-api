@@ -2,7 +2,7 @@ package org.vladimir.businesscaseapi.shared.model;
 
 import jakarta.persistence.*;
 import lombok.*;
-import org.vladimir.businesscaseapi.casegeneration.model.UserAnswerEntity;
+import org.vladimir.businesscaseapi.businesscase.model.UserAnswerEntity;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
