@@ -4,6 +4,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Service;
 
+import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 
@@ -13,14 +14,22 @@ public class PromptLoader {
 
     public String loadPrompt(Resource resource) {
         try {
-            return new String (
+            var response = new String(
                     resource.getInputStream().readAllBytes(),
                     StandardCharsets.UTF_8
             );
-        }
-        catch (IOException e) {
-            log.error("Не удалось прочитать файл промпта", e);
-            throw new RuntimeException("Внутренняя ошибка: не удалось загрузить промпт", e);
+
+            log.info(
+                    "Prompt loaded successfully: promptName={}",
+                    resource.getFilename());
+
+            return response;
+        } catch (FileNotFoundException e) {
+            throw new RuntimeException("Prompt file does not exist.",
+                    e);
+        } catch (IOException e) {
+            throw new RuntimeException("Failed to load prompt",
+                    e);
         }
     }
 }
