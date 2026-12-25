@@ -6,7 +6,6 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 import org.vladimir.businesscaseapi.businesscase.model.UserAnswerEntity;
 
-import java.util.Optional;
 import java.util.UUID;
 
 @Repository
@@ -15,11 +14,11 @@ public interface UserAnswerRepository
 {
     @Query(
     """
-    SELECT ra.userAnswer FROM ReplyAnalysisEntity ra
+    SELECT COUNT(ra) > 0 FROM ReplyAnalysisEntity ra
         WHERE ra.userAnswer.businessCase.ref = :caseRef
                 AND ra.status = 'Completed'
     """)
-    Optional<UserAnswerEntity> findCompletedAnswerByCaseRef(
+    Boolean existsCompletedAnswerByCaseRef(
             @Param("caseRef") String caseRef
     );
 }

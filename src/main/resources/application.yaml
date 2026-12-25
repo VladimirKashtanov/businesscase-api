@@ -7,8 +7,10 @@ spring:
   mvc:
     apiversion:
       use:
-        path-segment: 1
-      default: 1
+        header: X-API-Version
+      default: 1.0
+    problemdetails:
+      enabled: true
 
   # AI INTEGRATION
   ai:
@@ -35,3 +37,16 @@ spring:
     properties:
       hibernate:
         format_sql: true
+
+# SPRING DOC
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+    tags-sorter: alpha
+    operations-sorter: method
+  packages-to-scan:
+    - org.vladimir.businesscaseapi
+  paths-to-match:
+    - /api/**

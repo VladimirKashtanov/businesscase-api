@@ -16,3 +16,10 @@ spring:
 logging:
   level:
     org.vladimir: debug
+
+# SPRING DOC
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true

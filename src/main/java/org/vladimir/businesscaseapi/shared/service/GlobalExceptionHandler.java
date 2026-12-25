@@ -1,11 +1,13 @@
 package org.vladimir.businesscaseapi.shared.service;
 
+import jakarta.persistence.EntityNotFoundException;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.vladimir.businesscaseapi.shared.exception.AiRequestTimeoutException;
 import org.vladimir.businesscaseapi.shared.exception.AiServiceUnavailableException;
 import org.vladimir.businesscaseapi.shared.exception.AiValidationException;
 
@@ -22,43 +24,92 @@ public class GlobalExceptionHandler {
     ) {
         log.error("Unexpected internal error: {}", ex.getMessage(), ex);
 
-        ProblemDetail pd = ProblemDetail.forStatus(HttpStatus.INTERNAL_SERVER_ERROR);
-        pd.setTitle("Unexpected internal error");
-        pd.setInstance(URI.create(request.getRequestURI()));
-        pd.setDetail("Unexpected internal error. Please try again later.");
-        pd.setType(URI.create("urn:problem:business-case-api:internal-error"));
-
-        return pd;
+        return buildProblemDetail(
+                HttpStatus.INTERNAL_SERVER_ERROR,
+                "Unexpected internal error",
+                "Unexpected internal error. Please try again later.",
+                "internal-error",
+                request
+        );
     }
 
     @ExceptionHandler(AiValidationException.class)
-    public ProblemDetail handleAiValidationError(
+    public ProblemDetail handleAiValidation(
             AiValidationException ex,
             HttpServletRequest request
     ) {
         log.warn("Ai-service validation error: {}", ex.getMessage(), ex);
 
-        ProblemDetail pd = ProblemDetail.forStatus(HttpStatus.BAD_GATEWAY);
-        pd.setDetail(ex.getMessage());
-        pd.setTitle("Ai-service validation error");
-        pd.setInstance(URI.create(request.getRequestURI()));
-        pd.setType(URI.create("urn:problem:business-case-api:ai-validation-error"));
-
-        return pd;
+        return buildProblemDetail(
+                HttpStatus.BAD_GATEWAY,
+                "Ai-service validation error",
+                ex.getMessage(),
+                "ai-validation-error",
+                request
+        );
     }
 
     @ExceptionHandler(AiServiceUnavailableException.class)
-    public ProblemDetail handleAiUnavailableException(
+    public ProblemDetail handleAiUnavailable(
             AiValidationException ex,
             HttpServletRequest request
     ) {
-        log.warn("Ai-service unavailable error: {}", ex.getMessage(), ex);
+        log.warn("Ai-service unavailable: {}", ex.getMessage(), ex);
 
-        ProblemDetail pd = ProblemDetail.forStatus(HttpStatus.BAD_GATEWAY);
-        pd.setDetail(ex.getMessage());
-        pd.setTitle("Ai-service unavailable error");
-        pd.setInstance(URI.create(request.getRequestURI()));
-        pd.setType(URI.create("urn:problem:business-case-api:ai-unavailable-error"));
+        return buildProblemDetail(
+                HttpStatus.BAD_GATEWAY,
+                "Ai-service unavailable",
+                ex.getMessage(),
+                "ai-unavailable",
+                request
+        );
+    }
+
+    @ExceptionHandler(EntityNotFoundException.class)
+    public ProblemDetail handleEntityNotFound(
+            EntityNotFoundException ex,
+            HttpServletRequest request
+    ) {
+        log.warn("Entity not found: {}", ex.getMessage(), ex);
+
+        return buildProblemDetail(
+                HttpStatus.NOT_FOUND,
+                "Entity not found",
+                ex.getMessage(),
+                "entity-not-found",
+                request
+        );
+    }
+
+    @ExceptionHandler(AiRequestTimeoutException.class)
+    public ProblemDetail handleAsyncTimeout(
+            AiRequestTimeoutException ex,
+            HttpServletRequest request
+    ) {
+        log.warn("Ai-request timed out: {}", ex.getMessage(), ex);
+        return buildProblemDetail(
+                HttpStatus.GATEWAY_TIMEOUT,
+                "Ai-request timeout",
+                ex.getMessage(),
+                "ai-request-timeout",
+                request
+        );
+    }
+
+    private ProblemDetail buildProblemDetail(
+            HttpStatus status,
+            String title,
+            String detail,
+            String typeSuffix,
+            HttpServletRequest request
+    ) {
+        ProblemDetail pd = ProblemDetail.forStatusAndDetail(
+                status, detail);
+        pd.setTitle(title);
+        pd.setType(URI.create("urn:problem:business-case-api:" + typeSuffix));
+        if (request != null) {
+            pd.setInstance(URI.create(request.getRequestURI()));
+        }
 
         return pd;
     }

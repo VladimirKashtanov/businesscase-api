@@ -24,7 +24,7 @@ public class RefGenerator {
 
     public synchronized String generateCaseRef() {
         int currentYear = Year.now().getValue();
-        String prefix = "#CASE-" +  currentYear + "-";
+        String prefix = "CASE-" +  currentYear + "-";
 
         String lastRef = businessCaseRepository.finLastRefByPrefix(prefix + "%")
                 .orElse(null);
@@ -35,7 +35,7 @@ public class RefGenerator {
 
     public synchronized String generateAnalysisRef() {
         int currentYear = Year.now().getValue();
-        String prefix = "#RA-" +  currentYear + "-";
+        String prefix = "RA-" +  currentYear + "-";
 
         String lastRef = replyAnalysisRepository.finLastRefByPrefix(prefix + "%")
                 .orElse(null);
