@@ -22,10 +22,8 @@ import org.vladimir.businesscaseapi.shared.exception.AiValidationException;
 import org.vladimir.businesscaseapi.shared.service.AiGateway;
 import org.vladimir.businesscaseapi.shared.service.PromptLoader;
 import org.vladimir.businesscaseapi.shared.service.impl.RefGenerator;
-
 import java.util.List;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 @Slf4j
 @Service
