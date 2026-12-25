@@ -31,7 +31,7 @@ public interface ReplyAnalysisRepository
                     ORDER BY ra.ref DESC LIMIT 1
             """
     )
-    Optional<String> finLastRefByPrefix(
+    Optional<String> findLastRefByPrefix(
             @Param("prefix") String prefix
     );
 }

@@ -8,7 +8,7 @@ import org.springframework.web.context.request.async.WebAsyncTask;
 import org.vladimir.businesscaseapi.businesscase.api.BusinessCaseApi;
 import org.vladimir.businesscaseapi.businesscase.dto.v1.CaseDetailsResponse;
 import org.vladimir.businesscaseapi.businesscase.dto.v1.CaseGenerationResponse;
-import org.vladimir.businesscaseapi.businesscase.service.BusinessCaseService;
+import org.vladimir.businesscaseapi.businesscase.service.impl.BusinessCaseServiceImpl;
 import org.vladimir.businesscaseapi.shared.exception.AiRequestTimeoutException;
 
 @Slf4j
@@ -17,7 +17,7 @@ import org.vladimir.businesscaseapi.shared.exception.AiRequestTimeoutException;
 @RequiredArgsConstructor(onConstructor_ = {@Autowired})
 public class BusinessCaseController implements BusinessCaseApi {
 
-  private final BusinessCaseService businessCaseService;
+  private final BusinessCaseServiceImpl businessCaseService;
 
   @Override
   @PostMapping(value = "/", version = "1")

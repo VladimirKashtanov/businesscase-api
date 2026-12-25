@@ -1,4 +1,4 @@
-package org.vladimir.businesscaseapi.shared.service;
+package org.vladimir.businesscaseapi.shared.exception;
 
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -7,11 +7,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
-import org.vladimir.businesscaseapi.shared.exception.AiRequestTimeoutException;
-import org.vladimir.businesscaseapi.shared.exception.AiServiceUnavailableException;
-import org.vladimir.businesscaseapi.shared.exception.AiValidationException;
 
 import java.net.URI;
+import java.util.List;
 
 @Slf4j
 @RestControllerAdvice
@@ -41,11 +39,9 @@ public class GlobalExceptionHandler {
         log.warn("Ai-service validation error: {}", ex.getMessage(), ex);
 
         return buildProblemDetail(
-                HttpStatus.BAD_GATEWAY,
-                "Ai-service validation error",
                 ex.getMessage(),
-                "ai-validation-error",
-                request
+                request,
+                ex.getDetails()
         );
     }
 
@@ -112,5 +108,20 @@ public class GlobalExceptionHandler {
         }
 
         return pd;
+    }
+
+    private ProblemDetail buildProblemDetail(
+            String detail,
+            HttpServletRequest request,
+            List<String> details
+    ) {
+      ProblemDetail pd = buildProblemDetail(
+          HttpStatus.BAD_GATEWAY,
+          "Ai-service validation error",
+          detail,
+          "ai-validation-error",
+          request);
+      pd.setProperty("details", details);
+      return pd;
     }
 }

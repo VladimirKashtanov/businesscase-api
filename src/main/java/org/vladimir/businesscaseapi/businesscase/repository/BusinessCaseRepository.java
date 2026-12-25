@@ -22,7 +22,7 @@ public interface BusinessCaseRepository
             ORDER BY bc.ref DESC LIMIT 1
     """
     )
-    Optional<String> finLastRefByPrefix(
+    Optional<String> findLastRefByPrefix(
             @Param("prefix") String prefix
     );
 }

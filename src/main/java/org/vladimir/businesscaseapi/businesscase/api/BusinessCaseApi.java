@@ -64,6 +64,32 @@ public interface BusinessCaseApi {
   @ResponseStatus(HttpStatus.CREATED)
   WebAsyncTask<CaseGenerationResponse> generateBusinessCaseV1();
 
+  @Operation(
+      summary = "Business case detailed information",
+      description = "Returns detailed information of business case"
+  )
+  @ApiResponses(value = {
+      @ApiResponse(
+          responseCode = "200",
+          description = "Received detailed information of business case",
+          content = @Content(
+              mediaType = "application/json",
+              schema = @Schema(implementation = CaseDetailsResponse.class)
+      )),
+      @ApiResponse(
+          responseCode = "500",
+          description = "Internal server error",
+          content = @Content(
+              mediaType = "application/problem+json",
+              schema = @Schema(implementation = ProblemDetail.class)
+      )),
+      @ApiResponse(
+          responseCode = "404",
+          description = "Business case not found",
+          content = @Content(
+              mediaType = "application/problem+json",
+              schema = @Schema(implementation = ProblemDetail.class)
+  ))})
   @GetMapping(value = "/{caseRef}", version = "1")
   @ResponseStatus(HttpStatus.OK)
   CaseDetailsResponse getBusinessCaseDetailsV1(
