@@ -18,5 +18,5 @@ public interface BusinessCaseService {
    * @param caseRef business case ref
    * @return business case detailed information
    */
-  CaseDetailsResponse getCaseDetails(String caseRef);
+  CaseDetailsResponse getCaseDetails(Long caseRef);
 }

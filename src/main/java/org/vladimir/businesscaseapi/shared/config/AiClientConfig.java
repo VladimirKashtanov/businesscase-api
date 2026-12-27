@@ -5,10 +5,10 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 @Configuration
-public class AiConfig {
+public class AiClientConfig {
 
-    @Bean
-    public ChatClient chatClient(ChatClient.Builder chatClientBuilder) {
-        return chatClientBuilder.build();
-    }
+  @Bean
+  public ChatClient chatClient(ChatClient.Builder chatClientBuilder) {
+    return chatClientBuilder.build();
+  }
 }

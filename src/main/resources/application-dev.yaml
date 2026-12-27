@@ -12,6 +12,13 @@ spring:
     hibernate:
       ddl-auto: update
 
+  # SQL
+  sql:
+    init:
+      mode: always
+      schema-locations:
+        - classpath:schema.sql
+
 # LOGGING
 logging:
   level:

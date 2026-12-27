@@ -9,7 +9,6 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.context.request.async.WebAsyncTask;
 import org.vladimir.businesscaseapi.businesscase.dto.v1.CaseDetailsResponse;
 import org.vladimir.businesscaseapi.businesscase.dto.v1.CaseGenerationResponse;
 
@@ -62,7 +61,7 @@ public interface BusinessCaseApi {
   ))})
   @PostMapping(value = "/", version = "1")
   @ResponseStatus(HttpStatus.CREATED)
-  WebAsyncTask<CaseGenerationResponse> generateBusinessCaseV1();
+  CaseGenerationResponse generateBusinessCaseV1();
 
   @Operation(
       summary = "Business case detailed information",
@@ -92,7 +91,5 @@ public interface BusinessCaseApi {
   ))})
   @GetMapping(value = "/{caseRef}", version = "1")
   @ResponseStatus(HttpStatus.OK)
-  CaseDetailsResponse getBusinessCaseDetailsV1(
-          @PathVariable("caseRef") String caseRef
-  );
+  CaseDetailsResponse getBusinessCaseDetailsV1(@PathVariable("caseRef") Long caseRef);
 }
